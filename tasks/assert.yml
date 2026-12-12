@@ -39,9 +39,10 @@
       - postgres_log_timezone is defined
       - postgres_log_timezone is string
       - postgres_log_timezone is not none
-      - postgres_log_timezone in postgres_acceptable_timezones
+      - postgres_log_timezone in postgres_acceptable_timezones or postgres_log_timezone is match(postgres_iana_timezone_pattern)
     quiet: true
   vars:
+    postgres_iana_timezone_pattern: '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)+$'
     postgres_acceptable_timezones:
       - "ACSST"
       - "ACST"
@@ -249,9 +250,10 @@
     that:
       - postgres_timezone is defined
       - postgres_timezone is string
-      - postgres_timezone in postgres_acceptable_timezones
+      - postgres_timezone in postgres_acceptable_timezones or postgres_timezone is match(postgres_iana_timezone_pattern)
     quiet: true
   vars:
+    postgres_iana_timezone_pattern: '^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)+$'
     postgres_acceptable_timezones:
       - "ACSST"
       - "ACST"

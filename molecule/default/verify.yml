@@ -5,6 +5,21 @@
   gather_facts: false
 
   tasks:
+    - name: Get the timezone
+      community.postgresql.postgresql_query:
+        login_db: test
+        login_port: 6543
+        query: SHOW timezone
+      become_user: postgres
+      become: true
+      register: postgres_verify_timezone
+      changed_when: false
+
+    - name: Check that the IANA timezone is in use
+      ansible.builtin.assert:
+        that:
+          - postgres_verify_timezone.query_result[0].TimeZone == 'America/Detroit'
+
     - name: Remove postgres users
       community.postgresql.postgresql_user:
         name: test
