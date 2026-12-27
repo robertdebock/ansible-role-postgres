@@ -10,6 +10,9 @@ _postgres_packages:
     - postgresql
     - postgresql-dev
     - py3-psycopg2
+  Archlinux:
+    - postgresql
+    - python-psycopg2
   Debian:
     - postgresql
     - postgresql-client
@@ -43,6 +46,7 @@ postgres_version: "{{ _postgres_version[ansible_facts['distribution']][ansible_f
 _postgres_dir:
   default: /var/lib/pgsql/data
   Alpine: /var/lib/pgsql
+  Archlinux: /var/lib/postgres/data
   Debian: /var/lib/postgresql/{{ postgres_version }}
 postgres_dir: "{{ _postgres_dir[ansible_facts['os_family']] | default(_postgres_dir['default']) }}"
 
@@ -59,6 +63,7 @@ postgres_conf_dir: "{{ _postgres_conf_dir[ansible_facts['os_family']] | default(
 _postgres_socket_directory:
   default: /var/run/postgresql
   Alpine: /run/postgresql
+  Archlinux: /run/postgresql
   Debian: /run/postgresql
   Debian13: /var/run/postgresql
 postgres_socket_directory: "{{ _postgres_socket_directory[ansible_facts['os_family']+ansible_facts['distribution_major_version']] | default(_postgres_socket_directory[ansible_facts['os_family']]) | default(_postgres_socket_directory['default']) }}"
